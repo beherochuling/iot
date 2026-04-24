@@ -4,6 +4,7 @@ mod config;
 mod db;
 mod error;
 mod modules;
+mod aliyun_iot;
 
 use auth::AppState;
 use config::Config;
