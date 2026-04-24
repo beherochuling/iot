@@ -18,3 +18,11 @@ tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 sha2 = "0.10"
 rand = "0.8"
 async-trait = "0.1"
+
+# Aliyun IoT dependencies
+rumqttc = "0.24"  # MQTT client for Aliyun IoT Platform
+lapin = "2.5"     # AMQP 0-9-1 client for Aliyun IoT AMQP subscription
+hmac = "0.12"
+sha1 = "0.10"
+base64 = "0.21"
+urlencoding = "2.1"
