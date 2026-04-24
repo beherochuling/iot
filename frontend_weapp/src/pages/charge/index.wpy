@@ -1,0 +1,28 @@
+<template>
+  <view class="container">
+    <text>{{ message }}</text>
+  </view>
+</template>
+
+<script>
+import wepy from '@wepy/core'
+
+export default class Index extends wepy.page {
+  data = {
+    message: 'Hello World'
+  };
+
+  onLoad() {
+    console.log('Page loaded');
+  }
+}
+</script>
+
+<style>
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+}
+</style>

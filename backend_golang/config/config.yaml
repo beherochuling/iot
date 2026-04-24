@@ -1,0 +1,50 @@
+server:
+  name: charge-backend
+  address: :9403
+  url: http://localhost:9403
+  key: your_secret_key
+database:
+  type: mysql
+  host: localhost
+  port: 3306
+  user: root
+  pass: root
+  name: beesoft_iot
+cache:
+  type: redis
+  host: localhost
+  port: 6379
+  pass: root
+  name: 32
+org:
+  alibaba:
+    sms:
+      appId: ""
+  tencent:
+    auth:
+      default:
+        secretId: "1253569016"
+        secretKey: "AKIDFG1lFSi3RajooZFRVeZDfrtnR1LQin5d"
+        region: "ap-guangzhou"
+    sms:
+      default:
+        appId: "1400311980" # 656013
+        sign: "BeeSoft技术栈"
+  ifly:
+    auth:
+      default:
+        apiKey: "c491b8ca901d24344363a97e4aba19d2"
+        apiSecret: "NzY0NzBjMjZmY2I2NTg1ODlmMjI1Nzc0"
+        region: ""
+        # proxy: "http://localhost:8888"
+    translation:
+      default:
+        appId: "f5caa42e"
+  chinamobile:
+    iot:
+      default:
+        accessId: "4oTEZGOQiaodAjNrZV63"
+        secretKey: "ac9530883246409f821671779fda2899"
+        subscriptionName: "4oTEZGOQiaodAjNrZV63-sub"
+        brokerUrl: "pulsar+ssl://203.142.111.134:11006/"
+        region: "international"

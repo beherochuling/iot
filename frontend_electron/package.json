@@ -1,0 +1,44 @@
+{
+  "name": "beesoft_iot",
+  "version": "1.0.0",
+  "description": "BeeSoftIot smart home desktop app",
+  "main": "src/main.js",
+  "author": "beesoft",
+  "license": "MIT",
+  "scripts": {
+    "dev": "concurrently -k \"npm:dev:renderer\" \"npm:dev:electron\"",
+    "dev:renderer": "vite --host 127.0.0.1 --port 5173",
+    "dev:electron": "wait-on http://127.0.0.1:5173 && node scripts/start-electron.js --dev",
+    "start": "npm run build:renderer && node scripts/start-electron.js",
+    "web": "vite --host 127.0.0.1 --port 4173",
+    "build:renderer": "vite build",
+    "build": "npm run build:renderer && electron-builder",
+    "build:win": "electron-builder --win nsis --x64"
+  },
+  "build": {
+    "appId": "com.beesoft.iot",
+    "productName": "BeeSoftIot",
+    "files": [
+      "src/main.js",
+      "src/preload.js",
+      "renderer-dist/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": "nsis",
+      "signAndEditExecutable": false
+    }
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^7.0.0",
+    "concurrently": "^9.2.1",
+    "electron": "^31.7.7",
+    "electron-builder": "^26.8.1",
+    "svelte": "^5.55.4",
+    "vite": "^8.0.9",
+    "wait-on": "^9.0.5"
+  }
+}

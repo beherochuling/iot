@@ -1,0 +1,167 @@
+
+<view class="container">
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <input placeholder="请输入地址或设备编码" />
+    <view class="icons">
+      <!-- 添加搜索和选择图标 -->
+      <icon type="search" size="20" />
+      <icon type="scan" size="20" />
+    </view>
+  </view>
+
+  <!-- 广告横幅 -->
+  <image src="/images/banner.jpg" class="banner" mode="aspectFill" />
+
+  <!-- 分类标签 -->
+  <view class="tags">
+    <text class="tag">汽车</text>
+    <text class="tag active">电瓶车充电</text>
+  </view>
+
+  <!-- 附近站点 -->
+  <view class="stations-list">
+    <block wx:for="{{stations}}" wx:key="index">
+      <view class="station-item">
+        <view class="station-info">
+          <text class="station-title">{{item.name}}</text>
+          <text class="station-details">设备名称: {{item.deviceName}}</text>
+          <text class="station-details">设备编码: {{item.deviceCode}}</text>
+          <text class="station-details">{{item.availability}} | 共{{item.total}}插座</text>
+          <text class="station-location">{{item.location}}</text>
+        </view>
+        <view class="signal-strength">
+          <text>信号强度</text>
+          <!-- 添加信号图标 -->
+          <icon type="success" size="20" />
+        </view>
+        <view class="distance">
+          <text>{{item.distance}}m</text>
+          <!-- 添加导航图标 -->
+          <icon type="navigate" size="20" />
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <!-- 底部导航 -->
+  <view class="bottom-nav">
+    <view class="nav-item">
+      <icon type="home" size="30" />
+      <text>首页</text>
+    </view>
+    <view class="nav-item active">
+      <icon type="scan" size="30" />
+      <text>扫码充电</text>
+    </view>
+    <view class="nav-item">
+      <icon type="personal" size="30" />
+      <text>我的</text>
+    </view>
+  </view>
+</view>
+
+<script>
+  import wepy from '@wepy/core'
+
+  export default class DevicePage extends wepy.page {
+    config = {
+      navigationBarTitleText: '附近设备'
+    };
+    data = {
+      stations: [
+        { name: "杨炎安", deviceName: "112151", deviceCode: "112151", availability: "空闲10个插座", total: "10", location: "湖北武汉市洪山区", distance: "106.0" },
+        { name: "杨炎安", deviceName: "太阳城36栋", deviceCode: "269460", availability: "空闲10个插座", total: "10", location: "湖北武汉市洪山区", distance: "159.0" },
+      ]
+    };
+    methods = {}
+    onLoad() {
+    }
+  }
+</script>
+
+<style lang="scss">
+.container {
+  padding: 10px;
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+input {
+  flex: 1;
+  padding: 5px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+.icons {
+  display: flex;
+  gap: 10px;
+  margin-left: 10px;
+}
+
+.banner {
+  width: 100%;
+  height: 100px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+.tags {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 10px;
+}
+
+.tag {
+  padding: 5px 10px;
+  border-radius: 15px;
+  background-color: #f0f0f0;
+}
+
+.tag.active {
+  background-color: #007bff;
+  color: #fff;
+}
+
+.stations-list {
+  margin-bottom: 60px; /* 给底部导航留位置 */
+}
+
+.station-item {
+  display: flex;
+  justify-content: space-between;
+  background-color: #fff;
+  padding: 10px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-evenly;
+  padding: 10px 0;
+  background-color: #fff;
+  box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.nav-item.active text {
+  color: #007bff;
+}
+</style>

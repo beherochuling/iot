@@ -1,0 +1,109 @@
+<template>
+  <view class="container">
+    <!-- 顶部导航栏 -->
+    <view class="navbar">
+      <icon type="back"></icon>
+      <text class="title">附近设备</text>
+      <button class="map-toggle">地图</button>
+    </view>
+
+    <!-- 地图显示 -->
+    <map class="device-map" show-location latitude="{{latitude}}" longitude="{{longitude}}" markers="{{markers}}"></map>
+
+    <!-- 设备信息卡片 -->
+    <view class="info-card">
+      <text class="location">客府佳园</text>
+      <text class="address">293m | 军山大道369号金地太阳城</text>
+      <text class="count">端口数量：<text class="count-value">10/10</text></text>
+      <button class="charge-btn">充电</button>
+    </view>
+  </view>
+</template>
+
+<script>
+  import wepy from '@wepy/core'
+
+  export default class DevicePage extends wepy.page {
+    config = {
+      navigationBarTitleText: '附近设备'
+    };
+    data = {
+      latitude: 30.0,
+      longitude: 114.0,
+      markers: []
+    };
+    methods = {}
+    onLoad() {
+    }
+  }
+</script>
+
+<style lang="scss">
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  background-color: #fff;
+  border-bottom: 1px solid #eaeaea;
+}
+
+.title {
+  font-size: 18px;
+}
+
+.map-toggle {
+  background: none;
+  border: none;
+  font-size: 16px;
+  color: #007bff;
+}
+
+.device-map {
+  flex: 1;
+  width: 100%;
+}
+
+.info-card {
+  background-color: #fff;
+  padding: 15px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+  margin: 10px;
+}
+
+.location {
+  font-size: 18px;
+  margin-bottom: 5px;
+}
+
+.address {
+  font-size: 14px;
+  color: #999;
+  margin-bottom: 10px;
+}
+
+.count {
+  font-size: 14px;
+}
+
+.count-value {
+  color: #333;
+}
+
+.charge-btn {
+  width: 100%;
+  padding: 10px;
+  background-color: #007bff;
+  color: #fff;
+  text-align: center;
+  border-radius: 5px;
+  margin-top: 15px;
+}
+</style>

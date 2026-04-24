@@ -1,0 +1,131 @@
+<template>
+  <view class="container">
+    <view class="header">
+      <image class="avatar" src="path/to/avatar.png" />
+      <view class="user-info">
+        <text class="phone">173****6562</text>
+        <text class="carbon-score">低碳值: 40</text>
+      </view>
+      <button class="check-in">每日签到</button>
+    </view>
+
+    <view class="balance-section">
+      <view class="balance-info">
+        <text>总资产 (元)：0</text>
+        <text>来源：点点畅行</text>
+        <text>客户电话：4008-319-299</text>
+      </view>
+      <view class="balance-actions">
+        <button>退款</button>
+        <button>充值</button>
+      </view>
+    </view>
+
+    <view class="charge-info">
+      <text>充电信息</text>
+      <view class="icons">
+        <icon name="record" text="充电记录" />
+        <icon name="appointment" text="预约记录" />
+        <icon name="transaction" text="交易记录" />
+        <icon name="wallet" text="我的钱包" />
+        <icon name="collect" text="我的收藏" />
+        <icon name="card" text="我的卡包" />
+        <icon name="charge" text="即插即充" />
+      </view>
+    </view>
+
+    <view class="my-cars">
+      <text>我的爱车</text>
+      <button class="add-car">添加汽车</button>
+      <button class="add-electric-car">添加电瓶车</button>
+    </view>
+
+    <view class="more-services">
+      <text>更多服务</text>
+      <view class="services-list">
+        <icon name="rent" text="租电记录" />
+        <icon name="welfare" text="福利中心" />
+        <icon name="shop" text="商品订单" />
+        <icon name="announcement" text="公告资讯" />
+        <icon name="feedback" text="反馈投诉" />
+      </view>
+    </view>
+
+    <view class="footer">
+      <button class="home">首页</button>
+      <button class="scan">扫码充电</button>
+      <button class="mine">我的</button>
+    </view>
+  </view>
+</template>
+
+<script>
+import wepy from '@wepy/core'
+
+export default class MyPage extends wepy.page {
+  config = {
+    navigationBarTitleText: 'My Page'
+  };
+  data = {
+  };
+  methods = {
+  };
+}
+</script>
+
+<style>
+.container {
+  display: flex;
+  flex-direction: column;
+}
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px;
+  background-color: #f0f0f0;
+}
+.avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 25px;
+}
+.user-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.phone {
+  font-size: 18px;
+  font-weight: bold;
+}
+.carbon-score {
+  font-size: 14px;
+}
+.check-in {
+  background-color: #66ccff;
+  color: white;
+}
+.balance-section,
+.charge-info,
+.my-cars,
+.more-services {
+  padding: 10px;
+}
+.icons,
+.services-list {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+}
+.footer {
+  display: flex;
+  justify-content: space-around;
+  padding: 10px;
+  background-color: #f0f0f0;
+}
+button {
+  padding: 5px 20px;
+  margin-top: 5px;
+}
+</style>
